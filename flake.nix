@@ -67,6 +67,9 @@
           cp -r ${yubikit-ios} $out
           chmod u+w $out $out/Package.swift
           sed -i '/\.testTarget(/,/Yubikit\/YubiKitTests"),/d' $out/Package.swift
+          # The app links with -ObjC so YubiKit's UIDevice category survives dead stripping, which
+          # also keeps YubiKit's bundled copy of MF_Base32Codec and clashes with the Base32 package.
+          sed -i 's|path: "YubiKit/YubiKit",|path: "YubiKit/YubiKit",\n            exclude: ["ThirdParties/MF_Base32Additions.m"],|' $out/Package.swift
         '';
       });
 

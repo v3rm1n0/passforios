@@ -11,9 +11,16 @@ import KeychainAccess
 public class AppKeychain: KeyStore {
     public static let shared = AppKeychain()
 
-    private let keychain = Keychain(service: Globals.bundleIdentifier, accessGroup: Globals.groupIdentifier)
-        .accessibility(.whenUnlockedThisDeviceOnly)
-        .synchronizable(false)
+    #if SWIFT_PACKAGE
+        // Without an App Group the default access group (the app's own) is used.
+        private let keychain = Keychain(service: Globals.bundleIdentifier)
+            .accessibility(.whenUnlockedThisDeviceOnly)
+            .synchronizable(false)
+    #else
+        private let keychain = Keychain(service: Globals.bundleIdentifier, accessGroup: Globals.groupIdentifier)
+            .accessibility(.whenUnlockedThisDeviceOnly)
+            .synchronizable(false)
+    #endif
 
     public func add(string: String?, for key: String) {
         keychain[key] = string

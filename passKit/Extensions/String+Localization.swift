@@ -8,8 +8,14 @@
 
 public extension String {
     func localize() -> String {
-        // swiftlint:disable:next nslocalizedstring_key
-        NSLocalizedString(self, bundle: Bundle.main, value: "#\(self)#", comment: "")
+        #if SWIFT_PACKAGE
+            // SwiftPM puts the app target's localizations into pass_pass.bundle next to the executable.
+            // swiftlint:disable:next nslocalizedstring_key
+            NSLocalizedString(self, bundle: Self.localizationBundle, value: "#\(self)#", comment: "")
+        #else
+            // swiftlint:disable:next nslocalizedstring_key
+            NSLocalizedString(self, bundle: Bundle.main, value: "#\(self)#", comment: "")
+        #endif
     }
 
     func localize(_ firstValue: CVarArg) -> String {
@@ -24,3 +30,9 @@ public extension String {
         localize(error.localizedDescription)
     }
 }
+
+#if SWIFT_PACKAGE
+    private extension String {
+        static let localizationBundle: Bundle = Bundle.main.url(forResource: "pass_pass", withExtension: "bundle").flatMap(Bundle.init(url:)) ?? Bundle.main
+    }
+#endif

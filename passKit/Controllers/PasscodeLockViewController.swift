@@ -10,6 +10,9 @@
 
 import LocalAuthentication
 import UIKit
+#if SWIFT_PACKAGE
+    import PassResources
+#endif
 
 open class PasscodeLockViewController: UIViewController, UITextFieldDelegate {
     open var dismissCompletionCallback: (() -> Void)?
@@ -84,8 +87,14 @@ open class PasscodeLockViewController: UIViewController, UITextFieldDelegate {
         self.cancelButton = cancelButton
 
         // Display the Pass icon in the middle of the screen
+        #if SWIFT_PACKAGE
+            let appIcon = PassResources.bundle.path(forResource: "PasscodeLockViewIcon@3x", ofType: "png", inDirectory: "Assets")
+                .flatMap { UIImage(contentsOfFile: $0) }
+                .flatMap { UIImage(cgImage: $0.cgImage!, scale: 3, orientation: .up) }
+        #else
         let bundle = Bundle(for: Self.self)
         let appIcon = UIImage(named: "PasscodeLockViewIcon", in: bundle, compatibleWith: nil)
+        #endif
         let appIconSize = (appIcon?.size.height) ?? 0
         let appIconView = UIImageView(image: appIcon)
         appIconView.translatesAutoresizingMaskIntoConstraints = false

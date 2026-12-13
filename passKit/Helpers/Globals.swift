@@ -21,7 +21,19 @@ public final class Globals {
     public static let groupIdentifier = "group." + bundleIdentifier
     public static let passKitBundleIdentifier = bundleIdentifier + ".passKit"
 
-    public static let sharedContainerURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)!
+    #if SWIFT_PACKAGE
+        // Free Apple IDs cannot use App Groups, so the app's own Application Support directory takes the container's place.
+        public static let sharedContainerURL: URL = {
+            let url = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+                .appendingPathComponent("passforios", isDirectory: true)
+            for subdirectory in ["Documents", "Library"] {
+                try? FileManager.default.createDirectory(at: url.appendingPathComponent(subdirectory), withIntermediateDirectories: true)
+            }
+            return url
+        }()
+    #else
+        public static let sharedContainerURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)!
+    #endif
     public static let documentPath = sharedContainerURL.appendingPathComponent("Documents").path
     public static let libraryPath = sharedContainerURL.appendingPathComponent("Library").path
     public static let pgpPublicKeyPath = documentPath + "/gpg_key.pub"

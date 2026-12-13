@@ -6,6 +6,10 @@
 //  Copyright © 2020 Bob Sun. All rights reserved.
 //
 
+#if SWIFT_PACKAGE
+    import PassResources
+#endif
+
 public struct PasswordGenerator: Codable {
     private static let digits = "0123456789"
     private static let letters = "abcdefghijklmnopqrstuvwxyz"
@@ -13,6 +17,18 @@ public struct PasswordGenerator: Codable {
     private static let specialSymbols = "!\"#$%&'()*+,./:;<=>?@[\\]^_`{|}~"
 
     private static let words: [String] = {
+        #if SWIFT_PACKAGE
+            return ["eff_long_wordlist", "eff_short_wordlist"]
+                .map { name -> String in
+                    guard let url = PassResources.bundle.url(forResource: name, withExtension: "txt", subdirectory: "Assets"),
+                          let data = try? String(contentsOf: url, encoding: .utf8) else {
+                        return ""
+                    }
+                    return data
+                }
+                .joined(separator: "\n")
+                .splitByNewline()
+        #else
         let bundle = Bundle(identifier: Globals.passKitBundleIdentifier)!
         return ["eff_long_wordlist", "eff_short_wordlist"]
             .map { name -> String in
@@ -24,6 +40,7 @@ public struct PasswordGenerator: Codable {
             }
             .joined(separator: "\n")
             .splitByNewline()
+        #endif
     }()
 
     public var flavor = PasswordGeneratorFlavor.random

@@ -17,11 +17,16 @@ struct PrivacyCover: View {
 
     // The asset catalog compiler writes the icon file names into the built Info.plist.
     private static var appIcon: UIImage? {
+        #if SWIFT_PACKAGE
+            // xtool copies icon.png (xtool.yml iconPath) into the app bundle and sets CFBundleIconFile.
+            return UIImage(named: "icon")
+        #else
         guard let icons = Bundle.main.infoDictionary?["CFBundleIcons"] as? [String: Any],
               let primary = icons["CFBundlePrimaryIcon"] as? [String: Any],
               let name = (primary["CFBundleIconFiles"] as? [String])?.last else {
             return nil
         }
         return UIImage(named: name)
+        #endif
     }
 }
