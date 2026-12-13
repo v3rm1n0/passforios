@@ -67,3 +67,9 @@ fastlane/test_output
 #
 # The Continuous Integration environment will create this file. It avoids specific "Run Script" phases while building.
 .ci-env
+
+# xtool
+xtool/
+Packaging/yubikit-ios
+Packaging/OneTimePassword
+.bsp/

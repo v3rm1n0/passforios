@@ -1,0 +1,81 @@
+{
+  "nodes": {
+    "gopenpgp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1785121281,
+        "narHash": "sha256-IWGOfSDUdi8AKSUiwwtvDj57YdMiHEB0eHDwSxIe27I=",
+        "owner": "mssun",
+        "repo": "gopenpgp",
+        "rev": "a70794d838402668f2604c994d45086e329311e9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mssun",
+        "ref": "v2.10.0-passforios",
+        "repo": "gopenpgp",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "onetimepassword": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1640652805,
+        "narHash": "sha256-+K3smzwGkxU90KpM09505s1NAF648mm38H9pjcGlxJc=",
+        "owner": "mssun",
+        "repo": "OneTimePassword",
+        "rev": "8d59e4abba762d0f1e9aed161081f7b3fe21daa0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mssun",
+        "repo": "OneTimePassword",
+        "rev": "8d59e4abba762d0f1e9aed161081f7b3fe21daa0",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "gopenpgp": "gopenpgp",
+        "nixpkgs": "nixpkgs",
+        "onetimepassword": "onetimepassword",
+        "yubikit-ios": "yubikit-ios"
+      }
+    },
+    "yubikit-ios": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1742567250,
+        "narHash": "sha256-MGdwHb67XhQ2vWecucNOUb4CqnkHoHuKKUxn0xcovsc=",
+        "owner": "Yubico",
+        "repo": "yubikit-ios",
+        "rev": "2c4206263763743a2f1ca3309b87432588be637f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Yubico",
+        "ref": "4.7.0",
+        "repo": "yubikit-ios",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
