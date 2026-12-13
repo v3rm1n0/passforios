@@ -7,9 +7,8 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [.iOS(.v17)],
     products: [
-        // xtool takes the app and its extensions from library products, see xtool.yml.
+        // xtool expects exactly one library product: the main app.
         .library(name: "pass", targets: ["pass"]),
-        .library(name: "passAutoFillExtension", targets: ["passAutoFillExtension"]),
     ],
     dependencies: [
         .package(url: "https://github.com/mattrubin/Base32.git", revision: "d185e44c8b355d34d5c6c6ad502c60cba4599f69"),
@@ -180,22 +179,6 @@ let package = Package(
                 // Linking against an SDK older than iOS 26 makes the system fall back to the pre-Liquid-Glass
                 // chrome, and xtool links with the deployment target as the SDK version.
                 .unsafeFlags(["-Xlinker", "-platform_version", "-Xlinker", "ios", "-Xlinker", "17.0", "-Xlinker", "26.0"]),
-            ]
-        ),
-
-        // The Xcode extension target is storyboard based, so this one swaps in a SwiftUI list and
-        // symlinks the storyboard-free sources from passAutoFillExtension.
-        .target(
-            name: "passAutoFillExtension",
-            dependencies: ["passKit"],
-            path: "Packaging/AutoFillExtension",
-            swiftSettings: [
-                .unsafeFlags(["-Xfrontend", "-import-module", "-Xfrontend", "UIKit"]),
-            ],
-            linkerSettings: [
-                // xtool links the extension from an archive and sets _NSExtensionMain as the entry point, so
-                // nothing references the principal class and the linker would drop all of its code.
-                .unsafeFlags(["-Xlinker", "-ObjC"]),
             ]
         ),
     ],

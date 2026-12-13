@@ -3,6 +3,3 @@ bundleID: me.mssun.passforios
 product: pass
 infoPath: Packaging/Info.plist
 iconPath: icon/icon.png
-extensions:
-  - product: passAutoFillExtension
-    infoPath: Packaging/AutoFillExtension-Info.plist
